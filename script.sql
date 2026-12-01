@@ -19,4 +19,5 @@ create table addresses
         foreign key (user_id) references users (id)
 );
 
-
+CREATE USER store_user WITH PASSWORD ${DB_PASSWORD};
+CREATE DATABASE store OWNER store_user;
