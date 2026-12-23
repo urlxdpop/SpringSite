@@ -1,10 +1,16 @@
 package com.codewithmosh.store.DTOs;
 
-import lombok.Data;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 
-@Data
-public class RegisterUserRequest {
-    public String name;
-    public String email;
-    public String password;
+public record RegisterUserRequest(
+        @NotBlank @Size(max = 255) String name,
+        @NotBlank @Email @Size(max = 255) String email,
+        @NotBlank @Size(min = 8, max = 72) String password) {
+
+    @Override
+    public String toString() {
+        return "RegisterUserRequest[email=" + email + "]";
+    }
 }

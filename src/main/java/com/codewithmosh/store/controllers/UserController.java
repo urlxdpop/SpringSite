@@ -5,6 +5,7 @@ import java.util.Set;
 import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -31,6 +32,7 @@ import lombok.AllArgsConstructor;
 public class UserController {
     private final UserRepository userRepository;
     private final UserMapper userMapper;
+    private final PasswordEncoder passwordEncoder;
 
     @GetMapping
     public Iterable<UserDto> getAllUsers(
@@ -46,19 +48,21 @@ public class UserController {
 
     @GetMapping("/{id}")
     public ResponseEntity<UserDto> getUserById(@PathVariable Long id) {
-        var user = userRepository.findById(id);
-
-        if (user == null)
-            return ResponseEntity.notFound().build();
-
-        return ResponseEntity.ok(userMapper.toDto(user.get()));
+        return userRepository.findById(id)
+                .map(userMapper::toDto)
+                .map(ResponseEntity::ok)
+                .orElseGet(() -> ResponseEntity.notFound().build());
     }
 
     @PostMapping
     public ResponseEntity<UserDto> RegisterUser(
             @RequestBody RegisterUserRequest request,
             UriComponentsBuilder uriComponentsBuilder) {
+        if (userRepository.existsByEmail(request.email()))
+            return ResponseEntity.status(HttpStatus.CONFLICT).build();
+
         var user = userMapper.toEntity(request);
+        user.setPassword(passwordEncoder.encode(request.password()));
         userRepository.save(user);
 
         var userDto = userMapper.toDto(user);
@@ -103,10 +107,10 @@ public class UserController {
         if (user.isEmpty())
             return ResponseEntity.notFound().build();
 
-        if (!user.get().getPassword().equals(request.oldPassword))
+        if (!passwordEncoder.matches(request.oldPassword(), user.get().getPassword()))
             return new ResponseEntity<>(HttpStatus.UNAUTHORIZED);
+        user.get().setPassword(passwordEncoder.encode(request.newPassword()));
 
-        user.get().setPassword(request.newPassword);
         userRepository.save(user.get());
 
         return ResponseEntity.noContent().build();

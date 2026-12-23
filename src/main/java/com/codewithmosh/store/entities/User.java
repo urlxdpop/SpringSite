@@ -1,6 +1,8 @@
 package com.codewithmosh.store.entities;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
 import lombok.*;
 
 import java.util.ArrayList;
@@ -22,12 +24,16 @@ public class User {
     private Long id;
 
     @Column(name = "name")
+    @NotBlank
     private String name;
 
-    @Column(name = "email")
+    @Column(name = "email", unique = true)
+    @NotBlank
+    @Email
     private String email;
 
     @Column(name = "password")
+    @NotBlank
     private String password;
 
     @OneToMany(mappedBy = "user")
@@ -51,20 +57,12 @@ public class User {
     }
 
     @ManyToMany
-    @JoinTable(
-        name = "user_tags",
-        joinColumns = @JoinColumn(name = "user_id"),
-        inverseJoinColumns = @JoinColumn(name = "tag_id")
-    )
+    @JoinTable(name = "user_tags", joinColumns = @JoinColumn(name = "user_id"), inverseJoinColumns = @JoinColumn(name = "tag_id"))
     @Builder.Default
     private Set<Tag> tags = new HashSet<>();
 
     @ManyToMany
-    @JoinTable(
-        name = "wishlist",
-        joinColumns = @JoinColumn(name = "user_id"),
-        inverseJoinColumns = @JoinColumn(name = "product_id")
-    )
+    @JoinTable(name = "wishlist", joinColumns = @JoinColumn(name = "user_id"), inverseJoinColumns = @JoinColumn(name = "product_id"))
     @Builder.Default
     private Set<Product> favoriteProducts = new HashSet<>();
 

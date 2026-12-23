@@ -1,9 +1,14 @@
 package com.codewithmosh.store.DTOs;
 
-import lombok.Data;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 
-@Data
-public class ChangePasswordRequest {
-    public String oldPassword;
-    public String newPassword;
+public record ChangePasswordRequest(
+        @NotBlank String oldPassword,
+        @NotBlank @Size(min = 8, max = 72) String newPassword) {
+
+    @Override
+    public String toString() {
+        return "ChangePasswordRequest[***]";
+    }
 }

@@ -19,7 +19,9 @@ import com.codewithmosh.store.entities.Product;
 import com.codewithmosh.store.mappers.ProductMapper;
 import com.codewithmosh.store.repositories.CategoryRepository;
 import com.codewithmosh.store.repositories.ProductRepository;
+import com.codewithmosh.store.services.ProductService;
 
+import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
 
 @RestController
@@ -28,6 +30,7 @@ import lombok.AllArgsConstructor;
 public class ProductController {
     private final ProductRepository productRepository;
     private final ProductMapper productMapper;
+    private final ProductService productService;
     private final CategoryRepository categoryRepository;
 
     @GetMapping
@@ -62,6 +65,7 @@ public class ProductController {
     }
 
     @PostMapping
+    @Valid
     public ResponseEntity<ProductDto> createProduct(
             @RequestBody ProductDto request,
             UriComponentsBuilder uriComponentsBuilder) {
@@ -83,26 +87,8 @@ public class ProductController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<ProductDto> updateProduct(
-            @PathVariable Long id,
-            @RequestBody ProductDto request) {
-        var product = productRepository.findById(id);
-
-        if (product.isEmpty())
-            return ResponseEntity.notFound().build();
-
-        productMapper.update(request, product.get());
-
-        if (request.categoryId != null) {
-            var category = categoryRepository.findById(request.categoryId);
-            if (category.isEmpty())
-                return ResponseEntity.notFound().build();
-            product.get().setCategory(category.get());
-        }
-
-        productRepository.save(product.get());
-
-        return ResponseEntity.ok(productMapper.toDto(product.get()));
+    public ProductDto updateProduct(@PathVariable Long id, @Valid @RequestBody ProductDto request){
+        return productMapper.toDto(productService.update(id, request));
     }
 
     @DeleteMapping("/{id}")
