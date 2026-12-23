@@ -67,7 +67,7 @@ public class ProductController {
     @PostMapping
     @Valid
     public ResponseEntity<ProductDto> createProduct(
-            @RequestBody ProductDto request,
+            @Valid @RequestBody ProductDto request,
             UriComponentsBuilder uriComponentsBuilder) {
         var product = productMapper.toEntity(request);
 

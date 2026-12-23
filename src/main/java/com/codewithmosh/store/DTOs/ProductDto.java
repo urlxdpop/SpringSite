@@ -12,8 +12,17 @@ import lombok.Getter;
 @Getter
 public class ProductDto {
     public Long id;
-    public @NotBlank String name;
+
+    public 
+    @NotBlank 
+        String name;
+
     public String description;
-    public @NotNull @DecimalMin(value = "0.01") BigDecimal price;
+
+    public
+    @NotNull 
+    @DecimalMin(value = "0.01") 
+        BigDecimal price;
+
     public Byte categoryId;
 }
