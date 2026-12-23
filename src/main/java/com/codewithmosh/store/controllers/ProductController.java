@@ -93,13 +93,7 @@ public class ProductController {
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteProduct(@PathVariable Long id) {
-        var product = productRepository.findById(id);
-
-        if (product.isEmpty())
-            return ResponseEntity.notFound().build();
-
-        productRepository.delete(product.get());
-
+        productService.delete(id);
         return ResponseEntity.noContent().build();
     }
 }

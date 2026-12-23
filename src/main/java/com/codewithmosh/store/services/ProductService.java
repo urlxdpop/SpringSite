@@ -35,4 +35,12 @@ public class ProductService {
         product.setCategory(category);
         return product;
     }
+
+    @Transactional
+    public void delete(Long id) {
+        var product = productRepository.findById(id)
+                .orElseThrow(() -> new NotFoundException("Product " + id));
+
+        productRepository.delete(product);
+    }
 }
