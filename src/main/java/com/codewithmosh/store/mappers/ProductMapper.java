@@ -14,9 +14,11 @@ public interface ProductMapper {
 
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "category", ignore = true)
+    @Mapping(target = "deletedAt", ignore = true)
     Product toEntity(ProductDto dto);
 
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "category", ignore = true)
+    @Mapping(target = "deletedAt", ignore = true)
     void update(ProductDto dto, @MappingTarget Product product);
 }

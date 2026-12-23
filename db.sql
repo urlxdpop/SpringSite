@@ -19,3 +19,7 @@ INSERT INTO products (name, description, price, category_id)
 VALUES ('Product 1', 'Description 1', 10.99, 1);
 
 SELECT * FROM products;
+
+INSERT INTO wishlist (user_id, product_id) VALUES (2, 2);
+ALTER TABLE products   ADD COLUMN deleted_at timestamptz;
+ALTER TABLE categories ADD COLUMN deleted_at timestamptz;

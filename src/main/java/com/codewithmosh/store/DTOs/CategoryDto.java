@@ -8,4 +8,5 @@ import lombok.Getter;
 public class CategoryDto {
     public Byte id;
     public String name;
+    public String deletedAt;
 }

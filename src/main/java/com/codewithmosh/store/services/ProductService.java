@@ -22,7 +22,7 @@ public class ProductService {
 
     @Transactional
     public Product update(Long id, ProductDto request) {
-        var product = productRepository.findById(id)
+        var product = productRepository.findByIdAndDeletedAtIsNull(id)
                 .orElseThrow(() -> new NotFoundException("Product " + id));
 
         Category category = null;
@@ -38,7 +38,7 @@ public class ProductService {
 
     @Transactional
     public void delete(Long id) {
-        var product = productRepository.findById(id)
+        var product = productRepository.findByIdAndDeletedAtIsNull(id)
                 .orElseThrow(() -> new NotFoundException("Product " + id));
 
         productRepository.delete(product);
