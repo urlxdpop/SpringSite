@@ -1,7 +1,8 @@
 package com.codewithmosh.store.controllers;
 
-import java.util.List;
-
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
+import org.springframework.data.web.PagedModel;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -15,10 +16,8 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.util.UriComponentsBuilder;
 
 import com.codewithmosh.store.DTOs.ProductDto;
-import com.codewithmosh.store.entities.Product;
+import com.codewithmosh.store.DTOs.ProductRequest;
 import com.codewithmosh.store.mappers.ProductMapper;
-import com.codewithmosh.store.repositories.CategoryRepository;
-import com.codewithmosh.store.repositories.ProductRepository;
 import com.codewithmosh.store.services.ProductService;
 
 import jakarta.validation.Valid;
@@ -28,57 +27,27 @@ import lombok.AllArgsConstructor;
 @AllArgsConstructor
 @RequestMapping("/products")
 public class ProductController {
-    private final ProductRepository productRepository;
     private final ProductMapper productMapper;
     private final ProductService productService;
-    private final CategoryRepository categoryRepository;
 
     @GetMapping
-    public Iterable<ProductDto> getAllProducts(
-            @RequestParam(required = false, name = "categoryId") Short categoryId) {
-        List<Product> products;
-
-        if (categoryId != null) {
-            products = productRepository.findByCategoryIdAndDeletedAtIsNull(categoryId);
-        } else {
-            products = productRepository.findAllWithCategory();
-        }
-
-        return products
-                .stream()
-                .map(productMapper::toDto)
-                .toList();
+    public PagedModel<ProductDto> getAll(
+            @RequestParam(required = false) Short categoryId,
+            @PageableDefault(size = 20, sort = "id") Pageable pageable) {
+        return new PagedModel<>(productService.getAll(categoryId, pageable).map(productMapper::toDto));
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Object> getProductById(@PathVariable Long id) {
-        if (id <= 0)
-            return ResponseEntity.notFound().build();
-        ;
-
-        var product = productRepository.findByIdAndDeletedAtIsNull(id);
-
-        if (product.isEmpty())
-            return ResponseEntity.notFound().build();
-
-        return ResponseEntity.ok(productMapper.toDto(product.get()));
+    public ProductDto getProductById(
+        @PathVariable Long id) {
+        return productMapper.toDto(productService.getById(id));
     }
 
     @PostMapping
-    @Valid
     public ResponseEntity<ProductDto> createProduct(
-            @Valid @RequestBody ProductDto request,
+            @Valid @RequestBody ProductRequest request,
             UriComponentsBuilder uriComponentsBuilder) {
-        var product = productMapper.toEntity(request);
-
-        if (request.categoryId != null) {
-            var category = categoryRepository.findByIdAndDeletedAtIsNull(request.categoryId);
-            if (category.isEmpty())
-                return ResponseEntity.notFound().build();
-            product.setCategory(category.get());
-        }
-
-        var savedProduct = productRepository.save(product);
+        var savedProduct = productService.create(request);
 
         var productDto = productMapper.toDto(savedProduct);
         var uri = uriComponentsBuilder.path("/products/{id}").buildAndExpand(savedProduct.getId()).toUri();
@@ -87,7 +56,7 @@ public class ProductController {
     }
 
     @PutMapping("/{id}")
-    public ProductDto updateProduct(@PathVariable Long id, @Valid @RequestBody ProductDto request){
+    public ProductDto updateProduct(@PathVariable Long id, @Valid @RequestBody ProductRequest request) {
         return productMapper.toDto(productService.update(id, request));
     }
 

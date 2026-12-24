@@ -11,22 +11,14 @@ import org.springframework.data.repository.query.Param;
 import com.codewithmosh.store.entities.Product;
 
 import java.time.Instant;
-import java.util.List;
 import java.util.Optional;
 
 public interface ProductRepository extends JpaRepository<Product, Long> {
     @EntityGraph(attributePaths = "category")
-    List<Product> findByCategoryId(Short categoryId);
-
-    @EntityGraph(attributePaths = "category")
-    @Query("SELECT p FROM Product p")
-    List<Product> findAllWithCategory();
-
-    @EntityGraph(attributePaths = "category")
     Page<Product> findAllByDeletedAtIsNull(Pageable pageable);
 
     @EntityGraph(attributePaths = "category")
-    List<Product> findByCategoryIdAndDeletedAtIsNull(Short categoryId);
+    Page<Product> findByCategoryIdAndDeletedAtIsNull(Short categoryId, Pageable pageable);
 
     Optional<Product> findByIdAndDeletedAtIsNull(Long id);
 

@@ -5,6 +5,7 @@ import org.mapstruct.Mapping;
 import org.mapstruct.MappingTarget;
 
 import com.codewithmosh.store.DTOs.ProductDto;
+import com.codewithmosh.store.DTOs.ProductRequest;
 import com.codewithmosh.store.entities.Product;
 
 @Mapper(componentModel = "spring")
@@ -15,10 +16,10 @@ public interface ProductMapper {
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "category", ignore = true)
     @Mapping(target = "deletedAt", ignore = true)
-    Product toEntity(ProductDto dto);
+    Product toEntity(ProductRequest dto);
 
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "category", ignore = true)
     @Mapping(target = "deletedAt", ignore = true)
-    void update(ProductDto dto, @MappingTarget Product product);
+    void update(ProductRequest dto, @MappingTarget Product product);
 }
