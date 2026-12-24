@@ -24,5 +24,7 @@ public class ProductDto {
     @DecimalMin(value = "0.01") 
         BigDecimal price;
 
-    public Byte categoryId;
+    public Short categoryId;
+
+    public String deletedAt;
 }

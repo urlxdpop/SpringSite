@@ -1,11 +1,12 @@
 package com.codewithmosh.store.services;
 
 import java.time.Instant;
+import java.util.List;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.codewithmosh.store.DTOs.CategoryDto;
+import com.codewithmosh.store.DTOs.CategoryRequest;
 import com.codewithmosh.store.entities.Category;
 import com.codewithmosh.store.exceptions.NotFoundException;
 import com.codewithmosh.store.mappers.CategoryMapper;
@@ -21,8 +22,25 @@ public class CategoryService {
     private final CategoryMapper categoryMapper;
     private final ProductRepository productRepository;
 
+    @Transactional(readOnly = true)
+    public List<Category> getAll() {
+        return categoryRepository.findAllByDeletedAtIsNull();
+    }
+
+    @Transactional(readOnly = true)
+    public Category getById(Short id) {
+        return categoryRepository.findByIdAndDeletedAtIsNull(id)
+                .orElseThrow(() -> new NotFoundException("Category " + id));
+    }
+
     @Transactional
-    public Category update(Byte id, CategoryDto dto) {
+    public Category create(CategoryRequest dto) {
+        var category = categoryMapper.toEntity(dto);
+        return categoryRepository.save(category);
+    }
+
+    @Transactional
+    public Category update(Short id, CategoryRequest dto) {
         var category = categoryRepository.findByIdAndDeletedAtIsNull(id)
                 .orElseThrow(() -> new NotFoundException("Category " + id));
 
@@ -31,7 +49,7 @@ public class CategoryService {
     }
 
     @Transactional
-    public void delete(Byte id) {
+    public void delete(Short id) {
         var category = categoryRepository.findByIdAndDeletedAtIsNull(id)
                 .orElseThrow(() -> new NotFoundException("Category " + id));
         var now = Instant.now();

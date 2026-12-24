@@ -16,7 +16,7 @@ import java.util.Optional;
 
 public interface ProductRepository extends JpaRepository<Product, Long> {
     @EntityGraph(attributePaths = "category")
-    List<Product> findByCategoryId(Byte categoryId);
+    List<Product> findByCategoryId(Short categoryId);
 
     @EntityGraph(attributePaths = "category")
     @Query("SELECT p FROM Product p")
@@ -26,11 +26,11 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
     Page<Product> findAllByDeletedAtIsNull(Pageable pageable);
 
     @EntityGraph(attributePaths = "category")
-    List<Product> findByCategoryIdAndDeletedAtIsNull(Byte categoryId);
+    List<Product> findByCategoryIdAndDeletedAtIsNull(Short categoryId);
 
     Optional<Product> findByIdAndDeletedAtIsNull(Long id);
 
     @Modifying(clearAutomatically = true, flushAutomatically = true)
     @Query("update Product p set p.deletedAt = :at where p.category.id = :categoryId and p.deletedAt is null")
-    int softDeleteByCategoryId(@Param("categoryId") Byte categoryId, @Param("at") Instant at);
+    int softDeleteByCategoryId(@Param("categoryId") Short categoryId, @Param("at") Instant at);
 }

@@ -1,5 +1,7 @@
 package com.codewithmosh.store.services;
 
+import java.time.Instant;
+
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -27,7 +29,7 @@ public class ProductService {
 
         Category category = null;
         if (request.categoryId != null) {
-            category = categoryRepository.findById(request.categoryId)
+            category = categoryRepository.findByIdAndDeletedAtIsNull(request.categoryId)
                     .orElseThrow(() -> new NotFoundException("Category " + request.categoryId));
         }
 
@@ -41,6 +43,6 @@ public class ProductService {
         var product = productRepository.findByIdAndDeletedAtIsNull(id)
                 .orElseThrow(() -> new NotFoundException("Product " + id));
 
-        productRepository.delete(product);
+        product.setDeletedAt(Instant.now());
     }
 }

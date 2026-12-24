@@ -35,11 +35,11 @@ public class ProductController {
 
     @GetMapping
     public Iterable<ProductDto> getAllProducts(
-            @RequestParam(required = false, name = "categoryId") Byte categoryId) {
+            @RequestParam(required = false, name = "categoryId") Short categoryId) {
         List<Product> products;
 
         if (categoryId != null) {
-            products = productRepository.findByCategoryId(categoryId);
+            products = productRepository.findByCategoryIdAndDeletedAtIsNull(categoryId);
         } else {
             products = productRepository.findAllWithCategory();
         }
@@ -56,7 +56,7 @@ public class ProductController {
             return ResponseEntity.notFound().build();
         ;
 
-        var product = productRepository.findById(id);
+        var product = productRepository.findByIdAndDeletedAtIsNull(id);
 
         if (product.isEmpty())
             return ResponseEntity.notFound().build();
@@ -72,16 +72,16 @@ public class ProductController {
         var product = productMapper.toEntity(request);
 
         if (request.categoryId != null) {
-            var category = categoryRepository.findById(request.categoryId);
+            var category = categoryRepository.findByIdAndDeletedAtIsNull(request.categoryId);
             if (category.isEmpty())
                 return ResponseEntity.notFound().build();
             product.setCategory(category.get());
         }
 
-        productRepository.save(product);
+        var savedProduct = productRepository.save(product);
 
-        var productDto = productMapper.toDto(product);
-        var uri = uriComponentsBuilder.path("/products/{id}").buildAndExpand(product.getId()).toUri();
+        var productDto = productMapper.toDto(savedProduct);
+        var uri = uriComponentsBuilder.path("/products/{id}").buildAndExpand(savedProduct.getId()).toUri();
 
         return ResponseEntity.created(uri).body(productDto);
     }

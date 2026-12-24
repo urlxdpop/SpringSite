@@ -1,12 +1,7 @@
 package com.codewithmosh.store.DTOs;
 
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-
-@AllArgsConstructor
-@Getter
-public class CategoryDto {
-    public Byte id;
-    public String name;
-    public String deletedAt;
+public record CategoryDto(Short id, String name) {
+    public Short getId() {
+        return id;
+    }
 }
