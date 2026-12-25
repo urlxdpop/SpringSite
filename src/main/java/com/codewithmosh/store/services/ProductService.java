@@ -10,6 +10,7 @@ import org.springframework.transaction.annotation.Transactional;
 import com.codewithmosh.store.DTOs.ProductRequest;
 import com.codewithmosh.store.entities.Category;
 import com.codewithmosh.store.entities.Product;
+import com.codewithmosh.store.exceptions.InvalidReferenceException;
 import com.codewithmosh.store.exceptions.NotFoundException;
 import com.codewithmosh.store.mappers.ProductMapper;
 import com.codewithmosh.store.repositories.CategoryRepository;
@@ -44,7 +45,7 @@ public class ProductService {
         Category category = null;
         if (request.categoryId() != null) {
             category = categoryRepository.findByIdAndDeletedAtIsNull(request.categoryId())
-                    .orElseThrow(() -> new NotFoundException("Category " + request.categoryId()));        
+                    .orElseThrow(() -> new InvalidReferenceException("Category " + request.categoryId()));        
         }
 
         product.setCategory(category);
@@ -59,7 +60,7 @@ public class ProductService {
         Category category = null;
         if (request.categoryId() != null) {
             category = categoryRepository.findByIdAndDeletedAtIsNull(request.categoryId())
-                    .orElseThrow(() -> new NotFoundException("Category " + request.categoryId()));
+                    .orElseThrow(() -> new InvalidReferenceException("Category " + request.categoryId()));
         }
 
         productMapper.update(request, product);
