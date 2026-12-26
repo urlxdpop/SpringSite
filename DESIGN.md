@@ -130,9 +130,9 @@ PENDING_PAYMENT -> EXPIRED     (таймаут, фоновая задача)
 
 - [x] Тест CRUD товаров
 
-- [ ] Несуществующая `categoryId` в теле даёт 422 (`InvalidReferenceException`), тест обновлён
+- [x] Несуществующая `categoryId` в теле даёт 422 (`InvalidReferenceException`), тест обновлён
 
-- [ ] Flyway включён: `V1__baseline.sql`, `V2__users_email_unique.sql`, `ddl-auto=validate`
+- [x] Flyway включён: `V1__baseline.sql`, `V2__users_email_unique.sql`, `ddl-auto=validate`
 
 - [ ] `spring.jpa.open-in-view=false`, тесты зелёные
 
