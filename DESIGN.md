@@ -134,9 +134,9 @@ PENDING_PAYMENT -> EXPIRED     (таймаут, фоновая задача)
 
 - [x] Flyway включён: `V1__baseline.sql`, `V2__users_email_unique.sql`, `ddl-auto=validate`
 
-- [ ] `spring.jpa.open-in-view=false`, тесты зелёные
+- [X] `spring.jpa.open-in-view=false`, тесты зелёные
 
-- [ ] Testcontainers (PostgreSQL), тесты не трогают рабочую БД
+- [X] Testcontainers (PostgreSQL), тесты не трогают рабочую БД
 
 - [ ] `UserService` (`register`, `update`, `changePassword`) и тесты: нормализация email, дубликат в другом регистре даёт 409, хеш в БД начинается с `$2`, короткий пароль даёт 400, параллельный `POST` с одним email: один 201 и один 409
 

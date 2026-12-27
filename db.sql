@@ -22,3 +22,5 @@ SELECT pid, usename, application_name, client_addr
 FROM pg_stat_activity
 WHERE datname = 'store_check';
 SELECT indexname FROM pg_indexes WHERE tablename = 'users';
+
+SELECT * FROM products;
