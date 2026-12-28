@@ -7,6 +7,8 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
+import com.codewithmosh.store.exceptions.EmailAlreadyExistsException;
+import com.codewithmosh.store.exceptions.InvalidPasswordException;
 import com.codewithmosh.store.exceptions.InvalidReferenceException;
 import com.codewithmosh.store.exceptions.NotFoundException;
 
@@ -39,5 +41,15 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(InvalidReferenceException.class)
     public ProblemDetail handleInvalidReference(InvalidReferenceException ex) {
         return ProblemDetail.forStatusAndDetail(HttpStatus.UNPROCESSABLE_CONTENT, ex.getMessage());
+    }
+
+    @ExceptionHandler(EmailAlreadyExistsException.class)
+    public ProblemDetail handleEmailExists(EmailAlreadyExistsException ex) {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, "Email already registered");
+    }
+
+    @ExceptionHandler(InvalidPasswordException.class)
+    public ProblemDetail handleInvalidPassword(InvalidPasswordException ex) {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, "Invalid password");
     }
 }
