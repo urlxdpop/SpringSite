@@ -36,7 +36,8 @@ public class User {
     @NotBlank
     private String password;
 
-    @OneToMany(mappedBy = "user")
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
+    @Setter(AccessLevel.NONE)
     @Builder.Default
     private List<Address> addresses = new ArrayList<>();
 
@@ -47,7 +48,6 @@ public class User {
 
     public void removeAddress(Address address) {
         addresses.remove(address);
-        address.setUser(null);
     }
 
     public void addTag(String tagName) {

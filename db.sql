@@ -24,3 +24,4 @@ WHERE datname = 'store_check';
 SELECT indexname FROM pg_indexes WHERE tablename = 'users';
 
 SELECT * FROM products;
+SELECT count(*) FROM addresses WHERE user_id IS NULL;
