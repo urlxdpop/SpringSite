@@ -78,4 +78,13 @@ public class User {
                 ", email='" + email + '\'' +
                 '}';
     }
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "role", nullable = false)
+    @Builder.Default
+    private Role role = Role.USER;
+
+    @Column(name = "enabled", nullable = false)
+    @Builder.Default
+    private boolean enabled = true;
 }

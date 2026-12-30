@@ -5,6 +5,7 @@ import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.util.Collections;
+import java.util.Map;
 import java.util.UUID;
 import java.util.stream.Stream;
 
@@ -23,6 +24,7 @@ import com.codewithmosh.store.DTOs.ChangePasswordRequest;
 import com.codewithmosh.store.DTOs.RegisterUserRequest;
 import com.codewithmosh.store.DTOs.UpdateUserRequest;
 import com.codewithmosh.store.DTOs.UserDto;
+import com.codewithmosh.store.entities.Role;
 import com.codewithmosh.store.repositories.UserRepository;
 import com.codewithmosh.store.support.Concurrency;
 
@@ -173,5 +175,18 @@ class UsersApiTests {
     void publicUserDeletionDoesNotExist() {
         Long id = register(uniqueEmail()).id();
         client.delete().uri("/users/" + id).exchange().expectStatus().isEqualTo(405);
+    }
+
+    @Test
+    void registrationIgnoresRoleAndEnabledInBody() {
+        String email = uniqueEmail();
+        client.post().uri("/users")
+                .body(Map.of("name", "Eve", "email", email, "password", PASSWORD,
+                        "role", "ADMIN", "enabled", false))
+                .exchange().expectStatus().isCreated();
+
+        var user = userRepository.findByEmail(email).orElseThrow();
+        assertEquals(Role.USER, user.getRole());
+        assertTrue(user.isEnabled());
     }
 }
