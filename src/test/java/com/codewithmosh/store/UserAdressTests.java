@@ -42,6 +42,12 @@ class UserAddressTests {
         assertEquals(0, count(ids[1]));
     }
 
+    @Test
+    void databaseRejectsAddressWithoutUser() {
+        assertThrows(DataIntegrityViolationException.class, () -> jdbc.update(
+                "INSERT INTO addresses (street, city, zip, state, user_id) VALUES ('s','c','1','st', NULL)"));
+    }
+
     private long count(Long addressId) {
         return jdbc.queryForObject("SELECT count(*) FROM addresses WHERE id = ?", Long.class, addressId);
     }
