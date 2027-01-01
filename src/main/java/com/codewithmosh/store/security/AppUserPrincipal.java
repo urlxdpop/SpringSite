@@ -16,6 +16,7 @@ public final class AppUserPrincipal implements UserDetails, CredentialsContainer
     private final Role role;
     private final boolean enabled;
     private String passwordHash;
+    private static final long serialVersionUID = 1L;
 
     public AppUserPrincipal(Long id, String email, String passwordHash, Role role, boolean enabled) {
         this.id = id;
