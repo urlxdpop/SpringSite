@@ -122,17 +122,17 @@ PENDING_PAYMENT -> EXPIRED     (таймаут, фоновая задача)
 
 ### M0. Фундамент (1-2 нед.)
 
-- [x] CRUD товаров и категорий через сервисы, DTO `Request`/`Dto` (records)
+- [X] CRUD товаров и категорий через сервисы, DTO `Request`/`Dto` (records)
 
-- [x] Мягкое удаление товаров и категорий, пагинация (`size` не больше 100)
+- [X] Мягкое удаление товаров и категорий, пагинация (`size` не больше 100)
 
-- [x] BCrypt, валидация, `GlobalExceptionHandler` (400/404/409)
+- [X] BCrypt, валидация, `GlobalExceptionHandler` (400/404/409)
 
-- [x] Тест CRUD товаров
+- [X] Тест CRUD товаров
 
-- [x] Несуществующая `categoryId` в теле даёт 422 (`InvalidReferenceException`), тест обновлён
+- [X] Несуществующая `categoryId` в теле даёт 422 (`InvalidReferenceException`), тест обновлён
 
-- [x] Flyway включён: `V1__baseline.sql`, `V2__users_email_unique.sql`, `ddl-auto=validate`
+- [X] Flyway включён: `V1__baseline.sql`, `V2__users_email_unique.sql`, `ddl-auto=validate`
 
 - [X] `spring.jpa.open-in-view=false`, тесты зелёные
 
@@ -146,7 +146,7 @@ PENDING_PAYMENT -> EXPIRED     (таймаут, фоновая задача)
 
 - [X] 1.1 Spring Security подключён, `UserDetailsService` по email, тесты
 
-- [ ] 1.2 Вход, выход, `/me` (JSON), сессия, защита от фиксации сессии
+- [X] 1.2 Вход, выход, `/me` (JSON), сессия, защита от фиксации сессии
 
 - [ ] 1.3 Каталог открыт на чтение, остальное закрыто (401), CSRF включён, убран временный `permitAll`, допиши пункт про фиксацию сессии
 
