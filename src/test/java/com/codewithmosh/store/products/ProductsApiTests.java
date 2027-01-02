@@ -21,6 +21,7 @@ import com.codewithmosh.store.DTOs.CategoryDto;
 import com.codewithmosh.store.DTOs.CategoryRequest;
 import com.codewithmosh.store.DTOs.ProductDto;
 import com.codewithmosh.store.DTOs.ProductRequest;
+import com.codewithmosh.store.auth.IntegrationTest;
 
 @IntegrationTest
 @AutoConfigureRestTestClient

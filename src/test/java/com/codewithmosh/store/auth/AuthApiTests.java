@@ -1,4 +1,4 @@
-package com.codewithmosh.store;
+package com.codewithmosh.store.auth;
 
 import java.util.List;
 import java.util.UUID;

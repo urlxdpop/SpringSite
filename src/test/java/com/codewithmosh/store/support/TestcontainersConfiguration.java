@@ -1,4 +1,4 @@
-package com.codewithmosh.store;
+package com.codewithmosh.store.support;
 
 import org.springframework.boot.test.context.TestConfiguration;
 import org.springframework.boot.testcontainers.service.connection.ServiceConnection;

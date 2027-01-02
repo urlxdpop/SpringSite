@@ -1,4 +1,4 @@
-package com.codewithmosh.store;
+package com.codewithmosh.store.user;
 
 import java.util.UUID;
 
@@ -8,6 +8,7 @@ import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.transaction.support.TransactionTemplate;
 
+import com.codewithmosh.store.auth.IntegrationTest;
 import com.codewithmosh.store.entities.Address;
 import com.codewithmosh.store.entities.User;
 import com.codewithmosh.store.repositories.UserRepository;
