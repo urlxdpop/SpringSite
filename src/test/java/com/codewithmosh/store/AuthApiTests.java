@@ -72,8 +72,6 @@ class AuthApiTests {
 
     @Test
     void allFailuresLookIdentical() {
-        String bad = login(createUser(true), "WrongPassw0rd!").getResponseBodyContent() == null
-                ? "" : "";
         var wrongPassword = login(createUser(true), "WrongPassw0rd!");
         var unknownEmail  = login("nobody-" + UUID.randomUUID() + "@test.local", PASSWORD);
         var disabledUser  = login(createUser(false), PASSWORD);
